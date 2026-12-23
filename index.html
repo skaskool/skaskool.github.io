@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkaSkool</title>
+<meta name="description" content="SkaSkool: ska, vinilos y la historia del ska. Instagram, TikTok, YouTube y Facebook en un solo lugar.">
+<meta name="theme-color" content="#111111">
+<meta property="og:title" content="SkaSkool">
+<meta property="og:description" content="¡Bienvenidos a SkaSkool! Entra a la tienda.">
+<meta property="og:image" content="img/og-skaskool.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icono-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" as="image" href="img/logo-skaskool-480.webp" type="image/webp" fetchpriority="high">
+<style>
+:root{--negro:#111;--crema:#f4efe4;--amarillo:#ffc20e;--naranja:#f26b1d;--gris:#2a2724;--r:18px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--negro);color:var(--crema);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.damero{height:22px;background:repeating-conic-gradient(var(--negro) 0 25%,var(--crema) 0 50%) 0 0/22px 22px}
+#simple{max-width:520px;margin:0 auto;padding:0 18px calc(28px + env(safe-area-inset-bottom))}
+.marca{text-align:center;padding:0 0 6px}
+.marca img{width:min(84vw,400px);height:auto;aspect-ratio:3/2;display:block;margin:0 auto}
+.lema{margin:4px 0 0;font-weight:800;letter-spacing:.02em;font-size:1.05rem}
+.lema span{color:var(--amarillo)}
+.enlaces{display:grid;gap:12px;margin:18px 0 8px}
+.btn{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 18px;border-radius:var(--r);
+  background:var(--crema);color:var(--negro);text-decoration:none;font-weight:900;font-size:1.12rem;
+  border:3px solid var(--negro);box-shadow:0 0 0 3px var(--crema),6px 6px 0 3px var(--amarillo);
+  transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.btn:active,.btn:hover{transform:translate(2px,2px);box-shadow:0 0 0 3px var(--crema),3px 3px 0 3px var(--naranja)}
+.btn svg{width:30px;height:30px;flex:none}
+.btn small{display:block;font-weight:600;font-size:.8rem;opacity:.7}
+.btn .flecha{margin-left:auto;font-size:1.3rem}
+h2{font-size:1rem;text-transform:uppercase;letter-spacing:.12em;margin:28px 0 10px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:10px;background:repeating-conic-gradient(var(--crema) 0 25%,transparent 0 50%) 0 0/10px 10px}
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.video{position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:9/16;background:var(--gris);cursor:pointer;color:var(--crema);font:inherit}
+.video img{width:100%;height:100%;object-fit:cover;display:block}
+.video span{position:absolute;left:0;right:0;bottom:0;padding:22px 6px 6px;font-size:.72rem;font-weight:800;text-align:left;line-height:1.15;
+  background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.video::before{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+  background:var(--amarillo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l10 6-10 6z' fill='%23111'/%3E%3C/svg%3E") center/26px no-repeat;
+  box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tarjeta{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;text-decoration:none;
+  background:var(--gris);border:2px solid #3b3733;font-weight:800;font-size:.8rem;text-align:center}
+.tarjeta svg{width:28px;height:28px}
+.tarjeta small{font-weight:600;opacity:.7;font-size:.7rem}
+#entrar3d{display:none;width:100%;margin:26px 0 0;min-height:56px;border-radius:var(--r);border:3px dashed var(--amarillo);background:transparent;
+  color:var(--amarillo);font:inherit;font-weight:900;font-size:1.02rem;cursor:pointer;padding:8px 12px}
+#entrar3d small{display:block;font-weight:600;font-size:.75rem;opacity:.8}
+#entrar3d.visible{display:block}
+#entrar3d[disabled]{opacity:.65;cursor:progress}
+footer{margin-top:28px;text-align:center;font-size:.75rem;opacity:.6}
+footer .aviso{margin:10px 0 0;font-weight:700;letter-spacing:.04em;color:var(--crema)}
+/* reproductor unico */
+#repro{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.88);padding:16px}
+#repro.abierto{display:flex}
+#repro .caja{position:relative;width:min(92vw,calc((100dvh - 150px)*9/16),420px)}
+#repro .marco{aspect-ratio:9/16;width:100%;background:#000;border-radius:14px;overflow:hidden;border:3px solid var(--crema)}
+#repro iframe{width:100%;height:100%;border:0;display:block}
+#repro .cerrar{position:absolute;top:-14px;right:-10px;width:44px;height:44px;border-radius:50%;border:3px solid var(--negro);background:var(--amarillo);
+  font-size:1.4rem;font-weight:900;cursor:pointer;color:var(--negro)}
+#repro .lista{display:flex;gap:8px;margin-top:10px;justify-content:center}
+#repro .lista button{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--crema);background:transparent;color:var(--crema);font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;padding:4px}
+#repro .lista button[aria-current="true"]{background:var(--crema);color:var(--negro)}
+/* capa 3D */
+/* Fuera del modo 3D la capa no existe para el puntero: visibility:hidden la saca de la prueba de toque
+   aunque sus hijos tengan pointer-events:auto (antes la UI invisible tapaba botones de la vista simple). */
+#tienda{position:fixed;inset:0;z-index:20;background:#0b0806;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s,visibility 0s .7s}
+body.modo3d #tienda{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .7s}
+body.modo3d{overflow:hidden}
+body.modo3d #simple{visibility:hidden}
+/* musica: boton fijo, visible en simple y en 3D */
+/* barra superior opaca (sticky): el contenido pasa por debajo de la barra, nunca debajo del boton */
+#barra{position:sticky;top:0;z-index:30;display:flex;justify-content:flex-end;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--negro);pointer-events:none}
+body.modo3d #barra{position:fixed;right:0;background:transparent;padding-top:calc(10px + env(safe-area-inset-top))}
+#musica{pointer-events:auto;width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--negro);background:var(--crema);color:var(--negro);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;
+  box-shadow:2px 2px 0 var(--amarillo);-webkit-tap-highlight-color:transparent}
+#musica svg{width:24px;height:24px}
+#musica .on{display:none}
+#musica[aria-pressed="true"] .on{display:block}
+#musica[aria-pressed="true"] .off{display:none}
+#musica[aria-pressed="true"]{background:var(--amarillo)}
+#tienda canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="tienda" aria-hidden="true"></div>
+<div id="barra">
+<button id="musica" type="button" data-goatcounter-click="click-musica" data-goatcounter-title="Música de fondo (botón)" aria-pressed="false" aria-label="Música de fondo: apagada. Tocar para activar" title="Música de fondo">
+  <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+</button>
+</div>
+
+<main id="simple">
+  <header class="marca">
+    <picture>
+      <source type="image/webp" srcset="img/logo-skaskool-480.webp 480w, img/logo-skaskool-960.webp 960w" sizes="(max-width:520px) 84vw, 400px">
+      <img src="img/logo-skaskool-480.png" srcset="img/logo-skaskool-480.png 480w, img/logo-skaskool-960.png 960w" sizes="(max-width:520px) 84vw, 400px" width="480" height="320" alt="SkaSkool" fetchpriority="high">
+    </picture>
+    <h1 class="sr">SkaSkool</h1>
+    <p class="lema">¡Bienvenidos a <span>SkaSkool</span>!</p>
+  </header>
+
+  <nav class="enlaces" aria-label="Redes de SkaSkool">
+    <a class="btn" id="l-instagram" data-goatcounter-click="click-instagram" data-goatcounter-title="Instagram (botón principal)" href="https://www.instagram.com/skaskool" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3"/></svg>
+      <div>Instagram<small>@skaskool</small></div><span class="flecha" aria-hidden="true">›</span></a>
+    <a class="btn" id="l-tiktok" data-goatcounter-click="click-tiktok" data-goatcounter-title="TikTok (botón principal)" href="https://www.tiktok.com/@skaskool" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3h3c.2 2 1.6 3.6 3.5 3.8v3.1a7 7 0 0 1-3.5-1.1v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.5z"/></svg>
+      <div>TikTok<small>@skaskool</small></div><span class="flecha" aria-hidden="true">›</span></a>
+    <a class="btn" id="l-youtube" data-goatcounter-click="click-youtube" data-goatcounter-title="YouTube (botón principal)" href="https://www.youtube.com/@skaskool" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5"/><path d="M10 9l5.5 3-5.5 3z" fill="#f4efe4"/></svg>
+      <div>YouTube<small>@skaskool</small></div><span class="flecha" aria-hidden="true">›</span></a>
+    <a class="btn" id="l-facebook" data-goatcounter-click="click-facebook" data-goatcounter-title="Facebook (botón principal)" href="https://www.facebook.com/profile.php?id=61597992412354" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M13.2 21.5v-7h2.4l.4-2.9h-2.8V9.8c0-.8.3-1.4 1.5-1.4h1.4V5.8c-.3 0-1.1-.1-2.1-.1-2.1 0-3.4 1.3-3.4 3.6v2.3H8.2v2.9h2.4v7" fill="#f4efe4"/></svg>
+      <div>Facebook<small>SkaSkool</small></div><span class="flecha" aria-hidden="true">›</span></a>
+  </nav>
+
+  <h2>Videos</h2>
+  <div class="videos">
+    <button class="video" data-video="TDXKZ3z1mio" data-goatcounter-click="video-1" data-goatcounter-title="Video 1 (miniatura)"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/TDXKZ3z1mio/hqdefault.jpg" alt=""><span>¡Bienvenidos a SkaSkool!</span></button>
+    <button class="video" data-video="0bMuTewzzAk" data-goatcounter-click="video-2" data-goatcounter-title="Video 2 (miniatura)"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/0bMuTewzzAk/hqdefault.jpg" alt=""><span>Seguro has escuchado ska y ni sabías</span></button>
+    <button class="video" data-video="8PiCfgrw05U" data-goatcounter-click="video-3" data-goatcounter-title="Video 3 (miniatura)"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/8PiCfgrw05U/hqdefault.jpg" alt=""><span>Yo soy tu padre</span></button>
+  </div>
+
+  <h2>También en</h2>
+  <div class="tarjetas">
+    <a class="tarjeta" href="https://www.tiktok.com/@skaskool" data-goatcounter-click="tambien-tiktok" data-goatcounter-title="También en: TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 3h3c.2 2 1.6 3.6 3.5 3.8v3.1a7 7 0 0 1-3.5-1.1v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.5z"/></svg>Videos en TikTok<small>Abrir la app</small></a>
+    <a class="tarjeta" href="https://www.instagram.com/skaskool" data-goatcounter-click="tambien-instagram" data-goatcounter-title="También en: Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3"/></svg>Reels en Instagram<small>Abrir la app</small></a>
+    <a class="tarjeta" href="https://www.facebook.com/profile.php?id=61597992412354" data-goatcounter-click="tambien-facebook" data-goatcounter-title="También en: Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M13.2 21.5v-7h2.4l.4-2.9h-2.8V9.8c0-.8.3-1.4 1.5-1.4h1.4V5.8c-.3 0-1.1-.1-2.1-.1-2.1 0-3.4 1.3-3.4 3.6v2.3H8.2v2.9h2.4v7" fill="#2a2724"/></svg>Videos en Facebook<small>Abrir la app</small></a>
+  </div>
+
+  <button id="entrar3d" type="button" data-goatcounter-click="tienda-3d-entrar" data-goatcounter-title="Entrar a la tienda 3D">Entrar a la tienda 3D<small>Extra opcional · se descarga al tocar (2.6 MB)</small></button>
+  <footer><div class="damero" aria-hidden="true"></div><p class="aviso">© 2026 SkaSkool. Todos los derechos reservados.</p></footer>
+</main>
+
+<div id="repro" role="dialog" aria-modal="true" aria-label="Videos de SkaSkool">
+  <div class="caja">
+    <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+    <div class="marco"></div>
+    <div class="lista">
+      <button type="button" data-video="TDXKZ3z1mio" data-goatcounter-click="repro-video-1" data-goatcounter-title="Video 1 (lista del reproductor)">¡Bienvenidos!</button>
+      <button type="button" data-video="0bMuTewzzAk" data-goatcounter-click="repro-video-2" data-goatcounter-title="Video 2 (lista del reproductor)">Ska y ni sabías</button>
+      <button type="button" data-video="8PiCfgrw05U" data-goatcounter-click="repro-video-3" data-goatcounter-title="Video 3 (lista del reproductor)">Yo soy tu padre</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var T0 = performance.now();
+  window.SK = window.SK || {};
+  /* ---------- reproductor unico (iframe oficial de YouTube, se crea solo al tocar) ---------- */
+  var repro = document.getElementById("repro"), marco = repro.querySelector(".marco");
+  var lista = repro.querySelectorAll(".lista button"), ultimoFoco = null;
+  function abrirVideo(id){
+    ultimoFoco = document.activeElement;
+    var f = marco.querySelector("iframe");
+    if(!f){ f = document.createElement("iframe");
+      f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");
+      f.setAttribute("allowfullscreen",""); f.setAttribute("width","100%"); f.setAttribute("height","100%");
+      f.title = "Video de SkaSkool"; marco.appendChild(f); }
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
+    for(var i=0;i<lista.length;i++) lista[i].setAttribute("aria-current", String(lista[i].dataset.video===id));
+    repro.classList.add("abierto"); repro.querySelector(".cerrar").focus();
+    if(SK.musica) SK.musica.pausar("video");
+  }
+  function cerrarVideo(){
+    var f = marco.querySelector("iframe"); if(f) marco.removeChild(f);   // detiene el audio
+    if(!repro.classList.contains("abierto")) return;
+    repro.classList.remove("abierto"); if(ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+    if(SK.musica) SK.musica.reanudar("video");
+  }
+  SK.abrirVideo = abrirVideo; SK.cerrarVideo = cerrarVideo;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-video]");
+    if(b){ e.preventDefault(); abrirVideo(b.dataset.video); }
+  });
+  repro.querySelector(".cerrar").addEventListener("click", cerrarVideo);
+  repro.addEventListener("click", function(e){ if(e.target===repro) cerrarVideo(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && repro.classList.contains("abierto")) cerrarVideo(); });
+
+  /* ---------- capa 3D: extra opcional. La pagina principal es la vista simple.
+     No se descarga nada del 3D hasta que el usuario toca "Entrar a la tienda 3D" (o abre ?3d=1). ---------- */
+  var q = new URLSearchParams(location.search);
+  var btn = document.getElementById("entrar3d");
+  var TXT = btn.innerHTML;
+  SK.marcas = {links: Math.round(performance.now() - T0)};
+  function webgl2(){ try{ var c=document.createElement("canvas"); return !!c.getContext("webgl2"); }catch(e){ return false; } }
+  var puede = q.get("simple")!=="1" && webgl2();
+
+  var tienda = null, cargando = false;
+  function cargar3d(){
+    if(cargando) return; cargando = true;
+    btn.disabled = true; btn.textContent = "Abriendo la tienda 3D…";
+    import("./js/tienda3d.js").then(function(m){
+      return m.crear(document.getElementById("tienda"), {
+        progreso: function(p){ btn.textContent = "Abriendo la tienda 3D… " + Math.round(p*100) + " %"; },
+        salir: salir3d
+      });
+    }).then(function(t){
+      tienda = t; SK.tienda = t; SK.marcas.listo3d = Math.round(performance.now() - T0);
+      btn.disabled = false; btn.innerHTML = TXT;
+      if(!repro.classList.contains("abierto")) entrar3d();   // el usuario lo pidio: se entra
+    }).catch(function(err){
+      console.warn("Tienda 3D no disponible:", err);
+      btn.disabled = false; btn.textContent = "La tienda 3D no abrió en este equipo"; cargando = false;
+    });
+  }
+  function entrar3d(){
+    if(!tienda){ cargar3d(); return; }
+    document.body.classList.add("modo3d");
+    document.getElementById("tienda").setAttribute("aria-hidden","false");
+    tienda.entrar();
+  }
+  function salir3d(){
+    document.body.classList.remove("modo3d");
+    document.getElementById("tienda").setAttribute("aria-hidden","true");
+    if(tienda) tienda.salir();
+    btn.focus({preventScroll:true});
+  }
+  SK.entrar3d = entrar3d; SK.salir3d = salir3d;
+  btn.addEventListener("click", function(e){ e.stopPropagation(); entrar3d(); });
+  if(puede){
+    btn.classList.add("visible");
+    if(q.get("3d")==="1") addEventListener("load", function(){ setTimeout(entrar3d, 50); });
+  }
+
+  /* ---------- musica de fondo (ska original, sintetizada con WebAudio en js/musica.js) ----------
+     Nunca suena antes del primer toque. El estado (on/off) se guarda en localStorage. */
+  var bM = document.getElementById("musica"), CLAVE = "skaskool-musica";
+  var pref = null; try{ pref = localStorage.getItem(CLAVE); }catch(e){}
+  var ctx = null, motor = null, cargandoM = false;
+  var pausas = {};          // motivos de pausa activos: video, oculta
+  var quiere = false;       // el usuario quiere oir musica ahora
+  function pintar(){
+    var suena = quiere && !!ctx;
+    bM.setAttribute("aria-pressed", String(suena));
+    bM.setAttribute("aria-label", suena ? "Música de fondo: activada. Tocar para silenciar" : "Música de fondo: apagada. Tocar para activar");
+  }
+  function aplicar(){
+    if(!ctx) return;
+    var parar = !quiere || Object.keys(pausas).length > 0;
+    if(motor) motor.activo(!parar);
+    if(parar){ if(ctx.state === "running") ctx.suspend(); }
+    else if(ctx.state !== "running") ctx.resume();
+  }
+  function desbloquear(){       // dentro del gesto: crear y despertar el contexto (iOS lo exige)
+    if(!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return false;
+      ctx = new AC();
+      var b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0);
+    }
+    if(ctx.state !== "running") ctx.resume();
+    if(!motor && !cargandoM){ cargandoM = true;
+      import("./js/musica.js").then(function(m){ motor = m.crear(ctx); aplicar(); }).catch(function(e){ console.warn("Música no disponible:", e); });
+    }
+    return true;
+  }
+  function encender(){ if(!desbloquear()) return; quiere = true; aplicar(); pintar(); }
+  function apagar(){ quiere = false; aplicar(); pintar(); }
+  bM.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(quiere && ctx){ apagar(); try{ localStorage.setItem(CLAVE, "off"); }catch(_){} pref = "off"; }
+    else { encender(); try{ localStorage.setItem(CLAVE, "on"); }catch(_){} pref = "on"; }
+  });
+  // primer toque en cualquier parte (menos el propio boton): arranca si el usuario no la silencio antes
+  var EVS = ["pointerup","keydown","touchend"];
+  function quitar(){ EVS.forEach(function(ev){ removeEventListener(ev, primerToque, true); }); }
+  function primerToque(e){
+    if(e.target && e.target.closest && e.target.closest("#musica")) return;
+    quitar();
+    if(pref !== "off") encender();
+  }
+  EVS.forEach(function(ev){ addEventListener(ev, primerToque, true); });
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden) pausas.oculta = 1; else delete pausas.oculta; aplicar();
+  });
+  SK.musica = {
+    pausar: function(m){ pausas[m] = 1; aplicar(); },
+    reanudar: function(m){ delete pausas[m]; aplicar(); },
+    estado: function(){ return { quiere: quiere, ctx: ctx ? ctx.state : null, motor: !!motor, pausas: Object.keys(pausas), pref: pref }; }
+  };
+})();
+</script>
+</body>
+</html>
